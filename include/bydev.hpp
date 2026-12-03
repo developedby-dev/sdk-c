@@ -163,8 +163,12 @@ class Subscription {
   }
 
  private:
-  static void trampoline(void* user_data, std::int32_t type, const char* state_json) {
-    (*static_cast<Listener*>(user_data))(static_cast<StateType>(type), detail::str(state_json));
+  // 구독자의 예외는 C 경계를 넘지 않게 여기서 막는다 — 넘으면 프로세스가 끝난다. 상태 기계에는 영향이 없다(명세 8.8)
+  static void trampoline(void* user_data, std::int32_t type, const char* state_json) noexcept {
+    try {
+      (*static_cast<Listener*>(user_data))(static_cast<StateType>(type), detail::str(state_json));
+    } catch (...) {
+    }
   }
 
   std::uint64_t id_ = 0;

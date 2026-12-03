@@ -4,7 +4,7 @@
 #define BYDEV_GENERATED_H
 
 /* 이 SDK가 따르는 동작 명세 판 */
-#define BYDEV_SPEC_VERSION "1.2.0"
+#define BYDEV_SPEC_VERSION "1.2.2"
 
 /* 에러 코드 — API(contracts ERROR_CODES)와 SDK(명세 3.3). bydev_error_code()와 strcmp로 비교한다 */
 #define BYDEV_CODE_INVALID_CLIENT "INVALID_CLIENT"
@@ -33,6 +33,7 @@
 #define BYDEV_CODE_TEST_MODE_ONLY "TEST_MODE_ONLY"
 #define BYDEV_CODE_INTERNAL_ERROR "INTERNAL_ERROR"
 #define BYDEV_CODE_ENTITLEMENT_VERSION_NOT_COVERED "ENTITLEMENT_VERSION_NOT_COVERED"
+#define BYDEV_CODE_APP_VERSION_BLOCKED "APP_VERSION_BLOCKED"
 #define BYDEV_CODE_NETWORK_ERROR "NETWORK_ERROR"
 #define BYDEV_CODE_PROTOCOL_ERROR "PROTOCOL_ERROR"
 #define BYDEV_CODE_STORAGE_FAILED "STORAGE_FAILED"
@@ -133,7 +134,7 @@ typedef enum bydev_state_type {
 } bydev_state_type;
 
 /* 규칙 (sdks/spec/rules.json) — 배열은 초기화 매크로 */
-#define BYDEV_RULE_SPEC_VERSION "1.2.0"
+#define BYDEV_RULE_SPEC_VERSION "1.2.2"
 #define BYDEV_RULE_API "v1"
 #define BYDEV_RULE_USER_AGENT_LANGUAGES { "typescript", "dotnet", "swift", "kotlin", "python", "go", "rust", "c" }
 #define BYDEV_RULE_USER_AGENT_PATTERN "^bydev-(typescript|dotnet|swift|kotlin|python|go|rust|c)/[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?( .+)?$"

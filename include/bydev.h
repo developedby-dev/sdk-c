@@ -76,7 +76,7 @@ typedef struct {
   // NULL이면 모두 기본 구현(저장소는 메모리 — `app_name`을 주지 않으면 앱을 끄면 로그인이 사라진다).
   const bydev_ports *ports;
   // 실행 중인 앱의 배포 대상(`BYDEV_DISTRIBUTION_TARGET_*` — 업데이트 확인의 `target`과 같은 값). 세션을 쓰면 `app_version`과 함께
-  // 준다(명세 1절 · ADR-0049) — 세션 획득에 싣는다. 업데이트 제공 기한이 있는 영구 이용권은 이 값이 없으면 획득이
+  // 준다(명세 1절 · ADR-0049) — 세션 획득에 싣는다. 업데이트 제공 기한이 있는 1회 구매 이용권은 이 값이 없으면 획득이
   // `ENTITLEMENT_VERSION_NOT_COVERED`로 거절된다. 둘 다 NULL이면 싣지 않고, 하나만 주면 `CONFIGURATION`.
   const char *app_target;
   // 콘솔에 업로드한 빌드의 버전 문자열(`"1.4.0"`).

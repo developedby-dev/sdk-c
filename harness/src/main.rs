@@ -665,6 +665,9 @@ fn main() {
                         "storage.failSave" => s.fail_save = value,
                         "storage.failClear" => s.fail_clear = value,
                         "fingerprint.fail" => s.fail_fingerprint = value,
+                        // set listener.fail — C 콜백은 던지거나 풀어 올릴 수 없다(extern "C" 경계 너머 패닉은 프로세스를 끝낸다). C++ 감싸개의 예외는
+                        // 감싸개가 경계 안에서 막는다(`bydev.hpp` · `tests/smoke.cpp`). 여기서는 상태 기계가 그대로인 것만 본다 (명세 8.8)
+                        "listener.fail" => {}
                         _ => {}
                     }
                 }

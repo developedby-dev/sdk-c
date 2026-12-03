@@ -1,6 +1,7 @@
 // C++ 래퍼(bydev.hpp)가 C++17 컴파일러로 맞고 예외 · RAII가 도는지 — sdk:check c가 -Wall -Wextra -Werror로 짓고 돌린다
 #include <cstdio>
 #include <cstring>
+#include <stdexcept>
 #include <string>
 
 #include "bydev.hpp"
@@ -50,6 +51,18 @@ int main() {
     session.stop();  // Stopped에서 stop은 아무것도 바꾸지 않는다 — 콜백 없음
     CHECK(calls == 0);
   }  // 구독이 놓이면 끊긴다
+  {
+    // 던지는 구독자 — 예외가 C 경계를 넘으면 프로세스가 끝난다. 감싸개가 막아 상태 기계는 그대로다 (명세 8.8)
+    int calls = 0;
+    bydev::Subscription throwing = session.subscribe([&](bydev::StateType, const std::string&) {
+      calls++;
+      throw std::runtime_error("구독자 실패(시험)");
+    });
+    session.start();  // Starting — 알림
+    session.stop();   // Stopped — 알림
+    CHECK(calls >= 2);
+    CHECK(session.state_type() == bydev::StateType::Stopped);
+  }
 
   CHECK(code_of([] { bydev::Client bad(bydev::Config{}); }) == BYDEV_CODE_CONFIGURATION);
   CHECK(code_of([&] {
